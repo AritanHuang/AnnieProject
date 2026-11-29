@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annie's Secret Birthday Flight</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, "Noto Sans TC", sans-serif;
+            background: radial-gradient(circle at top, #343434, #111 65%);
+            color: #f5f0e6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            border: 1px solid #b99b62;
+            border-radius: 18px;
+            padding: 30px 24px;
+            text-align: center;
+            background: rgba(15, 15, 15, 0.94);
+            box-shadow: 0 0 35px rgba(190, 158, 95, 0.15);
+        }
+
+        .brand {
+            color: #c8aa72;
+            letter-spacing: 4px;
+            font-size: 12px;
+        }
+
+        h1 {
+            font-size: 25px;
+            letter-spacing: 2px;
+            margin: 20px 0 8px;
+        }
+
+        .subtitle {
+            color: #c5bba8;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .ticket {
+            margin: 28px 0;
+            padding: 22px;
+            border: 1px solid #665638;
+            border-radius: 12px;
+            text-align: left;
+            background: #202020;
+        }
+
+        .ticket-label {
+            color: #b99b62;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .ticket-value {
+            font-size: 19px;
+            margin: 6px 0 18px;
+            letter-spacing: 1px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 14px;
+            background: linear-gradient(135deg, #d4b77c, #a8874e);
+            color: #17130c;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            filter: brightness(1.12);
+        }
+
+        .secondary {
+            background: transparent;
+            border: 1px solid #b99b62;
+            color: #d4b77c;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #result {
+            margin-top: 26px;
+            animation: appear 0.8s ease;
+        }
+
+        .cake-image {
+            width: 100%;
+            max-width: 340px;
+            border-radius: 12px;
+            margin: 18px auto;
+            display: block;
+            border: 1px solid #806a45;
+        }
+
+        .message {
+            color: #e6c98f;
+            font-size: 19px;
+            line-height: 1.7;
+            margin: 18px 0;
+        }
+
+        form {
+            text-align: left;
+            margin-top: 25px;
+        }
+
+        label {
+            display: block;
+            color: #d4b77c;
+            margin: 17px 0 8px;
+            font-size: 13px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #62543b;
+            border-radius: 6px;
+            background: #242424;
+            color: white;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        #orderSummary {
+            margin-top: 20px;
+            padding: 16px;
+            background: #25231e;
+            border: 1px solid #806a45;
+            border-radius: 8px;
+            text-align: left;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="brand">STARLUX INSPIRED</div>
+        <h1>WELCOME ABOARD, ANNIE</h1>
+        <div class="subtitle">YOUR SECRET BIRTHDAY JOURNEY</div>
+
+        <div class="ticket">
+            <div class="ticket-label">PASSENGER</div>
+            <div class="ticket-value">ANNIE</div>
+
+            <div class="ticket-label">FLIGHT NO.</div>
+            <div class="ticket-value">AN1209</div>
+
+            <div class="ticket-label">DESTINATION</div>
+            <div class="ticket-value">HAPPY BIRTHDAY</div>
+
+            <div class="ticket-label">GATE</div>
+            <div class="ticket-value">SURPRISE</div>
+        </div>
+
+        <div id="intro">
+            <p>Dear Annie,</p>
+            <p>妳的生日驚喜航班即將起飛！</p>
+            <p>準備好領取妳的第一份專屬禮物了嗎？</p>
+
+            <button onclick="drawCake()">DRAW YOUR SURPRISE</button>
+        </div>
+
+        <div id="result" class="hidden">
+            <h2 style="color:#d4b77c;">CONGRATULATIONS!</h2>
+            <p>妳成功抽中了第一份生日驚喜！</p>
+
+            <img class="cake-image"
+                src="https://cdn-general.cybassets.com/media/W1siZiIsIjM1NjEzL3Byb2R1Y3RzLzY2OTA2MjkxLzE3NzU3MjY3MDhfZDMxOTE2ZDc1OWE0NzVjOTIwNWUuanBlZyJdLFsicCIsInRodW1iIiwiMjA0OHgyMDQ4Il1d.jpeg?sha=d15ee8cc9060da0e"
+                alt="生日草莓蛋糕">
+
+            <div class="message">
+                現在請選擇妳的<br>
+                生日客製化蛋糕 ♡
+            </div>
+            <form
+                action="https://www.surveycake.com/s/OZwA7?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAV4-JBleHRuA2FlbQIxMQBwZG9mAmZkaWQWUTKfSYlUTzHZFdUNdc02MI6hk5kX2HNydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp3jeTEUpv-JNXe5xHQMYFt4GcpjS9V6daDJdDbl5lFYj6eexcKRWUhdtM8cw_aem_JaxpPiMmLp-ncbHO7LEExg"
+                method="get">
+                <button type="submit">CUSTOMIZE MY CAKE</button>
+            </form>
+            <!-- <button onclick="showForm()">CUSTOMIZE MY CAKE</button> -->
+        </div>
+
+        <!-- <div id="cakeForm" class="hidden">
+            <h2 style="color:#d4b77c;">YOUR SPECIAL CAKE</h2>
+            <p style="color:#aaa;font-size:13px;">
+                這份生日蛋糕，由妳親自決定！
+            </p>
+
+            <form id="form">
+                <label>蛋糕尺寸</label>
+                <select id="size">
+                    <option>4 吋</option>
+                    <option>6 吋</option>
+                    <option>8 吋</option>
+                </select>
+
+                <label>蛋糕口味</label>
+                <select id="flavor">
+                    <option>草莓</option>
+                    <option>巧克力</option>
+                    <option>芋頭</option>
+                    <option>抹茶</option>
+                    <option>香草</option>
+                    <option>其他</option>
+                </select>
+
+                <label>蛋糕造型</label>
+                <select id="style">
+                    <option>簡約質感</option>
+                    <option>夢幻浪漫</option>
+                    <option>可愛風格</option>
+                    <option>航空主題</option>
+                    <option>交給驚喜策劃人決定</option>
+                </select>
+
+                <label>裝飾偏好</label>
+                <select id="decoration">
+                    <option>新鮮水果</option>
+                    <option>鮮花裝飾</option>
+                    <option>金箔裝飾</option>
+                    <option>生日插牌</option>
+                    <option>沒有特別偏好</option>
+                </select>
+
+                <label>想寫在蛋糕上的文字</label>
+                <input id="cakeText" placeholder="例如：Happy Birthday Annie">
+
+                <label>其他需求或想法</label>
+                <textarea id="notes" placeholder="想要的顏色、圖片、特殊設計都可以寫在這裡！"></textarea>
+
+                <button type="button" onclick="submitOrder()">SUBMIT MY CAKE ORDER</button>
+            </form>
+
+            <div id="orderSummary" class="hidden"></div>
+        </div> -->
+
+        <div class="footer">
+            AN1209 · A SPECIAL FLIGHT FOR ANNIE
+        </div>
+    </div>
+
+    <script>
+        function drawCake() {
+            const button = document.querySelector("#intro button");
+            button.disabled = true;
+            button.textContent = "PREPARING YOUR SURPRISE...";
+
+            setTimeout(() => {
+                document.getElementById("intro").classList.add("hidden");
+                document.getElementById("result").classList.remove("hidden");
+            }, 1200);
+        }
+
+        function showForm() {
+            document.getElementById("cakeForm").classList.remove("hidden");
+            document.getElementById("cakeForm").scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        function submitOrder() {
+            const size = document.getElementById("size").value;
+            const flavor = document.getElementById("flavor").value;
+            const style = document.getElementById("style").value;
+            const decoration = document.getElementById("decoration").value;
+            const cakeText = document.getElementById("cakeText").value || "未指定";
+            const notes = document.getElementById("notes").value || "無";
+
+            const summary =
+                `✈ ANNIE'S BIRTHDAY CAKE ORDER
+
+蛋糕尺寸：${size}
+蛋糕口味：${flavor}
+蛋糕造型：${style}
+裝飾偏好：${decoration}
+蛋糕文字：${cakeText}
+其他需求：${notes}
+
+FLIGHT NO. AN1209`;
+
+            const result = document.getElementById("orderSummary");
+            result.textContent = summary;
+            result.classList.remove("hidden");
+
+            const copyButton = document.createElement("button");
+            copyButton.textContent = "COPY MY ORDER";
+            copyButton.className = "secondary";
+            copyButton.onclick = () => {
+                navigator.clipboard.writeText(summary).then(() => {
+                    copyButton.textContent = "COPIED!";
+                }).catch(() => {
+                    alert("請手動複製上方訂單內容");
+                });
+            };
+
+            result.appendChild(copyButton);
+        }
+    </script>
+</body>
+
+</html>
