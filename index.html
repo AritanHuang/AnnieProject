@@ -180,6 +180,346 @@
                 transform: translateY(0);
             }
         }
+
+        /* MISSION 02 - KODAK CHARMERA */
+        .mission-card {
+            margin-top: 28px;
+            padding: 22px 16px;
+            border: 1px solid #806a45;
+            border-radius: 12px;
+            background: #1c1c1c;
+            text-align: center;
+            animation: appear 0.7s ease;
+        }
+
+        .mission-kicker {
+            color: #c8aa72;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        .mission-heading {
+            color: #d4b77c;
+            letter-spacing: 2px;
+            margin: 12px 0 8px;
+        }
+
+        .mission-copy {
+            color: #c5bba8;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .step-title {
+            color: #d4b77c;
+            text-align: left;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin: 25px 0 12px;
+        }
+
+        .camera-reference-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0 24px;
+            text-align: left;
+        }
+
+        .camera-reference-card {
+            overflow: hidden;
+            border: 1px solid #665638;
+            border-radius: 11px;
+            background: #202020;
+        }
+
+        .camera-reference-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            background: #292929;
+        }
+
+        .reference-caption {
+            padding: 12px 10px 14px;
+        }
+
+        .reference-caption strong {
+            display: block;
+            color: #e6c98f;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .reference-caption span {
+            display: block;
+            margin-top: 4px;
+            color: #b99b62;
+            font-size: 9px;
+            letter-spacing: 1.4px;
+        }
+
+        .reference-caption p {
+            margin: 9px 0 0;
+            color: #c5bba8;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 380px) {
+            .camera-reference-grid {
+                gap: 8px;
+            }
+
+            .reference-caption {
+                padding: 9px 8px 11px;
+            }
+
+            .reference-caption p {
+                font-size: 10px;
+            }
+        }
+
+        .camera-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .camera-choice {
+            padding: 10px;
+            border: 1px solid #665638;
+            border-radius: 10px;
+            background: #242424;
+            color: #f5f0e6;
+            cursor: pointer;
+            transition: .2s ease;
+            text-align: center;
+        }
+
+        .camera-choice:hover {
+            border-color: #b99b62;
+            transform: translateY(-2px);
+        }
+
+        .camera-choice.selected {
+            border: 2px solid #d4b77c;
+            background: #383022;
+            box-shadow: 0 0 14px #b99b6240;
+        }
+
+        .camera-choice img {
+            display: block;
+            width: 100%;
+            height: 118px;
+            object-fit: contain;
+            background: #f7f5f0;
+            border-radius: 6px;
+            margin-bottom: 9px;
+        }
+
+        .camera-choice strong {
+            display: block;
+            color: #e6c98f;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .camera-choice small {
+            display: block;
+            color: #aaa;
+            font-size: 10px;
+            line-height: 1.5;
+            margin-top: 4px;
+        }
+
+        .sample-thumb {
+            width: 100%;
+            height: 92px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .preview-wrap {
+            margin: 16px auto;
+            max-width: 330px;
+            padding: 12px;
+            background: #e8dfca;
+            border-radius: 5px;
+            box-shadow: 0 5px 18px #0008;
+        }
+
+        .preview-image-frame {
+            position: relative;
+            overflow: hidden;
+            background: #222;
+            border: 7px solid #f8f4e9;
+            aspect-ratio: 4 / 3;
+        }
+
+        .preview-image-frame img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter .25s ease;
+        }
+
+        .preview-image-frame.filter-bw img {
+            filter: grayscale(1);
+        }
+
+        .preview-image-frame.filter-cool img {
+            filter: hue-rotate(155deg) saturate(.85);
+        }
+
+        .preview-image-frame.filter-warm img {
+            filter: sepia(.45) saturate(1.25);
+        }
+
+        .preview-image-frame.filter-yellow img {
+            filter: sepia(1) saturate(2.3) hue-rotate(350deg) contrast(1.25);
+        }
+
+        .preview-image-frame.filter-red img {
+            filter: sepia(.7) saturate(3) hue-rotate(315deg) contrast(1.15);
+        }
+
+        .preview-image-frame.filter-blue img {
+            filter: sepia(.4) saturate(2.5) hue-rotate(175deg) contrast(1.15);
+        }
+
+        .preview-image-frame.filter-gray img {
+            filter: grayscale(.8) contrast(1.35);
+        }
+
+        .preview-image-frame.filter-coral img {
+            filter: sepia(.35) saturate(2) hue-rotate(325deg);
+        }
+
+        .preview-image-frame.filter-honey img {
+            filter: sepia(.75) saturate(1.8) hue-rotate(350deg);
+        }
+
+        .preview-image-frame.filter-teal img {
+            filter: sepia(.25) saturate(2) hue-rotate(145deg);
+        }
+
+        .preview-image-frame.filter-violet img {
+            filter: sepia(.35) saturate(2.2) hue-rotate(225deg);
+        }
+
+        .preview-image-frame.frame-negative {
+            border: 12px dotted #f8f4e9;
+            outline: 3px solid #333;
+            outline-offset: -5px;
+        }
+
+        .preview-image-frame.frame-kodak {
+            border: 12px solid #f2c52d;
+            box-shadow: inset 0 0 0 3px #d21e24;
+        }
+
+        .preview-image-frame.frame-1987::after {
+            content: "KODAK 1987";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 5px;
+            background: #f4c52c;
+            color: #222;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .preview-image-frame.frame-painter {
+            border: 10px ridge #bda16c;
+        }
+
+        .preview-image-frame.frame-sticker::after {
+            content: "✦ KODAK ✦ ♡";
+            position: absolute;
+            inset: 7px;
+            border: 2px solid #f4d9a0;
+            color: #fff;
+            text-shadow: 0 1px 4px #000;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 8px;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .preview-image-frame.frame-tv {
+            border: 13px solid #70a94a;
+            box-shadow: inset 0 0 0 4px #19271b;
+        }
+
+        .preview-image-frame.frame-recording::after {
+            content: "● REC  00:08";
+            position: absolute;
+            top: 7px;
+            left: 9px;
+            color: #fff;
+            font-size: 11px;
+            text-shadow: 0 1px 4px #000;
+        }
+
+        .preview-image-frame.frame-player::after {
+            content: "▶  ▬▬▬▬▬  00:08";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 7px 3px;
+            background: #202020dd;
+            color: #fff;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        .preview-caption {
+            color: #393126;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        .camera-note {
+            color: #999;
+            font-size: 10px;
+            line-height: 1.6;
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        #cameraSummary {
+            margin-top: 18px;
+            padding: 15px;
+            background: #25231e;
+            border: 1px solid #806a45;
+            border-radius: 8px;
+            text-align: left;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        @media (max-width: 360px) {
+            .camera-choice img {
+                height: 95px;
+            }
+
+            .camera-choice {
+                padding: 7px;
+            }
+        }
     </style>
 </head>
 
@@ -206,10 +546,17 @@
 
         <div id="intro">
             <p>Dear Annie,</p>
-            <p>妳的生日驚喜航班即將起飛！</p>
-            <p>準備好領取妳的第一份專屬禮物了嗎？</p>
-
-            <button onclick="drawCake()">DRAW YOUR SURPRISE</button>
+            <h2 style="color:#d4b77c; line-height:1.6;">CONGRATULATIONS!</h2>
+            <p class="message">
+                恭喜妳成功領取第一份生日禮物！♡<br>
+                接下來，請準備開啟妳的第二份驚喜。
+            </p>
+            <p style="color:#c5bba8; line-height:1.8;">
+                第二份禮物是一台可以收藏日常美好瞬間的<br>
+                Kodak Charmera 迷你數位相機。
+            </p>
+            <button onclick="openCameraMission()">START YOUR SECOND GIFT</button>
+            <p class="camera-note">FLIGHT AN1209 · MISSION 02</p>
         </div>
 
         <div id="result" class="hidden">
@@ -229,8 +576,93 @@
                 method="get">
                 <button type="submit">CUSTOMIZE MY CAKE</button>
             </form>
+            <button type="button" class="secondary" onclick="openCameraMission()">
+                CONTINUE TO YOUR SECOND SURPRISE
+            </button>
+            <p class="camera-note" style="text-align:center;">
+                完成蛋糕選擇後，再來解鎖第二份驚喜 ♡
+            </p>
             <!-- <button onclick="showForm()">CUSTOMIZE MY CAKE</button> -->
         </div>
+
+        <!-- MISSION 02: KODAK CHARMERA -->
+        <section id="cameraMission" class="mission-card hidden">
+            <div class="mission-kicker">MISSION 02 · THE MEMORY CAMERA</div>
+            <h2 class="mission-heading">YOUR SECOND GIFT IS HERE</h2>
+            <p class="mission-copy">
+                第二份禮物：Kodak Charmera 迷你數位相機。<br>
+                先看看兩款外觀，再挑選妳最喜歡的版本吧！
+            </p>
+
+            <div class="step-title">外觀參考｜EXPLORE THE TWO DESIGNS</div>
+            <div class="camera-reference-grid">
+                <div class="camera-reference-card">
+                    <img src="https://i4.momoshop.com.tw/1796025396/goodsimg/0014/870/989/14870989_O_m.webp"
+                        alt="Kodak Charmera 1987 經典版外觀參考">
+                    <div class="reference-caption">
+                        <strong>1987 經典版</strong>
+                        <span>CLASSIC RETRO</span>
+                        <p>復古相機造型，帶有經典柯達風格，適合喜歡懷舊、底片感的妳。</p>
+                    </div>
+                </div>
+                <div class="camera-reference-card">
+                    <img src="https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_9000,w_1200,f_auto,q_auto/10424687/873400_586646.jpeg"
+                        alt="Kodak Charmera Millennium 千禧版外觀參考">
+                    <div class="reference-caption">
+                        <strong>Millennium 千禧版</strong>
+                        <span>Y2K FUTURE</span>
+                        <p>更有千禧世代的數位潮流感，適合喜歡俐落、科技感風格的妳。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-title">STEP 01｜CHOOSE YOUR GENERATION</div>
+            <div class="camera-grid">
+                <button type="button" class="camera-choice" data-generation="1987"
+                    onclick="selectGeneration('1987', this)">
+                    <img src="https://www.kodak.retopro.co/cdn/shop/files/Charmera_type01_Listing_photo_7.jpg?v=1755858077&width=900"
+                        alt="Kodak Charmera 1987 經典版">
+                    <strong>1987 經典版</strong>
+                    <small>CLASSIC RETRO<br>柯達復古色彩、底片風格</small>
+                </button>
+                <button type="button" class="camera-choice" data-generation="Millennium"
+                    onclick="selectGeneration('Millennium', this)">
+                    <img src="https://www.kodak.retopro.co/cdn/shop/files/Charmera_M_type02_Listing-photo_07.jpg?v=1780386943&width=900"
+                        alt="Kodak Charmera Millennium 千禧版">
+                    <strong>Millennium 千禧版</strong>
+                    <small>Y2K FUTURE<br>金屬光澤、千禧數位風格</small>
+                </button>
+            </div>
+
+            <div class="step-title">STEP 02｜CHOOSE YOUR FILTER</div>
+            <div id="filterChoices" class="camera-grid">
+                <p class="camera-note">請先選擇相機世代，解鎖對應濾鏡。</p>
+            </div>
+
+            <div class="step-title">STEP 03｜CHOOSE YOUR FRAME</div>
+            <div id="frameChoices" class="camera-grid">
+                <p class="camera-note">選擇相機世代後，就能挑選喜歡的相框。</p>
+            </div>
+
+            <div class="step-title">YOUR PHOTO STYLE PREVIEW</div>
+            <div class="preview-wrap">
+                <div id="cameraPreview" class="preview-image-frame">
+                    <img id="previewPhoto"
+                        src="https://www.kodak.retopro.co/cdn/shop/files/PICT0083.jpg?v=1780640230&width=900"
+                        alt="相機濾鏡預覽照片">
+                </div>
+                <div class="preview-caption">A LITTLE MEMORY, JUST FOR YOU</div>
+            </div>
+            <p class="camera-note">
+                預覽以官方相機實拍照片作為示意，並透過網頁效果模擬濾鏡與相框；
+                實際相機成像與畫面可能略有不同。盲盒機身款式為隨機出貨，無法指定顏色。
+            </p>
+
+            <button type="button" onclick="submitCameraOrder()">
+                CONFIRM MY CAMERA STYLE
+            </button>
+            <div id="cameraSummary" class="hidden"></div>
+        </section>
 
         <!-- <div id="cakeForm" class="hidden">
             <h2 style="color:#d4b77c;">YOUR SPECIAL CAKE</h2>
@@ -347,6 +779,207 @@ FLIGHT NO. AN1209`;
 
             result.appendChild(copyButton);
         }
+
+        // MISSION 02 - KODAK CHARMERA
+        let cameraGeneration = "";
+        let cameraFilter = "";
+        let cameraFrame = "";
+
+        const cameraFilters = {
+            "1987": [
+                { name: "黑白 B&W", key: "bw", sample: "https://preview.redd.it/all-12-kodak-charmera-photo-looks-filters-frames-v0-suwdseu3wgsf1.jpg?width=1080&crop=smart&auto=webp&s=4b4e0482eb2f5337e15af54fb96660cafc0fbb5e" },
+                { name: "冷色 Cool Tone", key: "cool", sample: "https://preview.redd.it/all-12-kodak-charmera-photo-looks-filters-frames-v0-pdsbj5v3wgsf1.jpg?width=1080&crop=smart&auto=webp&s=8dab9b36bc3db1f5ee52fe0853a1f873082a7e95" },
+                { name: "暖色 Warm Tone", key: "warm", sample: "https://preview.redd.it/all-12-kodak-charmera-photo-looks-filters-frames-v0-t2beabw3wgsf1.jpg?width=1080&crop=smart&auto=webp&s=c77b1bc560aff4e350c2ec79c4f06f8f5aa34dc7" },
+                { name: "像素黃 Pixel Yellow", key: "yellow", sample: "https://preview.redd.it/all-12-kodak-charmera-photo-looks-filters-frames-v0-q22fvcw3wgsf1.jpg?width=1080&crop=smart&auto=webp&s=9fb673662108f1461b74db8c6e234d0efaf0a809" },
+                { name: "像素紅 Pixel Red", key: "red", sample: "https://preview.redd.it/all-12-kodak-charmera-photo-looks-filters-frames-v0-0jpftvv3wgsf1.jpg?width=1080&crop=smart&auto=webp&s=6e0d1a0e2026f13fc58d756cf0e0eeaec0efd68e" },
+                { name: "像素藍 Pixel Blue", key: "blue", sample: "https://preview.redd.it/all-12-kodak-charmera-photo-looks-filters-frames-v0-dvmyvbw3wgsf1.jpg?width=1080&crop=smart&auto=webp&s=98ff26eed5faf34b0716c57de33b953da437e198" },
+                { name: "像素灰 Pixel Gray", key: "gray", sample: "https://preview.redd.it/all-12-kodak-charmera-photo-looks-filters-frames-v0-e1z2qnv3wgsf1.jpg?width=1080&crop=smart&auto=webp&s=12fc1100b3b905be3426d6392abc5e012aa2fb3e" }
+            ],
+            "Millennium": [
+                { name: "黑白 B&W", key: "bw", sample: "https://www.kodak.retopro.co/cdn/shop/files/PICT0053_1.jpg?v=1780640198&width=700" },
+                { name: "冷色 Cool Tone", key: "cool", sample: "https://www.kodak.retopro.co/cdn/shop/files/PICT0083.jpg?v=1780640230&width=700" },
+                { name: "暖色 Warm Tone", key: "warm", sample: "https://www.kodak.retopro.co/cdn/shop/files/PICT0235.jpg?v=1780639483&width=700" },
+                { name: "像素珊瑚 Pixel Coral", key: "coral", sample: "https://www.kodak.retopro.co/cdn/shop/files/PICT0235.jpg?v=1780639483&width=700" },
+                { name: "像素蜂蜜 Pixel Honey", key: "honey", sample: "https://www.kodak.retopro.co/cdn/shop/files/PICT0050.jpg?v=1780639542&width=700" },
+                { name: "像素藍綠 Pixel Teal", key: "teal", sample: "https://www.kodak.retopro.co/cdn/shop/files/PICT0050.jpg?v=1780639542&width=700" },
+                { name: "像素紫 Pixel Violet", key: "violet", sample: "https://www.kodak.retopro.co/cdn/shop/files/PICT0235.jpg?v=1780639483&width=700" }
+            ]
+        };
+
+        const cameraFrames = {
+            "1987": [
+                {
+                    name: "膠片邊框",
+                    key: "painter",
+                    sample: "https://preview.redd.it/all-12-kodak-charmera-photo-looks-filters-frames-v0-lqz723y3wgsf1.jpg?width=1080&crop=smart&auto=webp&s=60ea109665f4dc8e8a694913bf11288344f7c8f6"
+                },
+                {
+                    name: "繪畫邊框",
+                    key: "negative",
+                    sample: "https://preview.redd.it/all-12-kodak-charmera-photo-looks-filters-frames-v0-d8seomv3wgsf1.jpg?width=1080&crop=smart&auto=webp&s=455220221a1038b247142210daebea264fb8fe51"
+                },
+                {
+                    name: "圖標邊框",
+                    key: "kodak",
+                    sample: "https://preview.redd.it/all-12-kodak-charmera-photo-looks-filters-frames-v0-mst9f5v3wgsf1.jpg?width=1080&crop=smart&auto=webp&s=cbe769412e22c1f3207e09ee78411a84fce7e83a"
+                },
+                {
+                    name: "1987 復古相框",
+                    key: "1987",
+                    sample: "https://preview.redd.it/all-12-kodak-charmera-photo-looks-filters-frames-v0-y5qil2v3wgsf1.jpg?width=1080&crop=smart&auto=webp&s=2f7bfd2e06fb099d308f865efe0cdb803169e491"
+                }
+            ],
+            "Millennium": [
+                {
+                    name: "影片播放器框",
+                    key: "sticker",
+                    sample: "https://substackcdn.com/image/fetch/$s_!jwKX!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F12816fa8-33e1-46d2-b382-2b90130f527b.jpeg"
+                },
+                {
+                    name: "橘色邊框",
+                    key: "tv",
+                    sample: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7yOoL7z5SsrnLyRaWRUNvO9nPykz8LbZdAJ2j6w-I81EBSoyKLXzaZncYzuQ"
+                },
+                {
+                    name: "綠色邊框",
+                    key: "recording",
+                    sample: "https://www.kodak.retopro.co/cdn/shop/files/PICT0050.jpg?v=1780639542&width=700"
+                },
+                {
+                    name: "貼紙邊框",
+                    key: "player",
+                    sample: "https://www.kodak.retopro.co/cdn/shop/files/PICT0235.jpg?v=1780639483&width=700"
+                }
+            ]
+        };
+
+        function openCameraMission() {
+            const mission = document.getElementById("cameraMission");
+            mission.classList.remove("hidden");
+            mission.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function selectGeneration(generation, element) {
+            cameraGeneration = generation;
+            cameraFilter = "";
+            cameraFrame = "";
+
+            document.querySelectorAll("#cameraMission [data-generation]").forEach(card => {
+                card.classList.toggle("selected", card === element);
+            });
+
+            renderCameraChoices();
+            updateCameraPreview();
+        }
+
+        function renderCameraChoices() {
+            const filterBox = document.getElementById("filterChoices");
+            const frameBox = document.getElementById("frameChoices");
+            filterBox.innerHTML = "";
+            frameBox.innerHTML = "";
+
+            cameraFilters[cameraGeneration].forEach((filter, index) => {
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "camera-choice";
+                card.innerHTML = `
+                    <img class="sample-thumb" src="${filter.sample}" alt="${filter.name} 示意照片">
+                    <strong>${filter.name}</strong>
+                    <small>FILTER ${String(index + 1).padStart(2, "0")}</small>
+                `;
+                card.addEventListener("click", () => {
+                    filterBox.querySelectorAll(".camera-choice").forEach(item => item.classList.remove("selected"));
+                    card.classList.add("selected");
+                    cameraFilter = filter.key;
+                    updateCameraPreview();
+                });
+                filterBox.appendChild(card);
+            });
+
+            cameraFrames[cameraGeneration].forEach((frame, index) => {
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "camera-choice";
+                card.innerHTML = `
+    <img class="sample-thumb" src="${frame.sample}" alt="${frame.name}">
+    <strong>${frame.name}</strong>
+    <small>FRAME ${String(index + 1).padStart(2, "0")}</small>
+`;
+                // card.innerHTML = `
+                //     <div class="frame-swatch frame-${frame.key}" style="
+                //         height:92px; margin-bottom:8px; border:8px solid #e8dfca;
+                //         background:linear-gradient(135deg,#8a7555,#d4b77c);
+                //         display:flex;align-items:center;justify-content:center;
+                //         color:#211b12;font-size:12px;font-weight:bold;">
+                //         ${frame.key === "player" ? "▶ PLAY" : frame.key === "recording" ? "● REC" : frame.key.toUpperCase()}
+                //     </div>
+                //     <strong>${frame.name}</strong>
+                //     <small>FRAME ${String(index + 1).padStart(2, "0")}</small>
+                // `;
+                card.addEventListener("click", () => {
+                    frameBox.querySelectorAll(".camera-choice").forEach(item => item.classList.remove("selected"));
+                    card.classList.add("selected");
+                    cameraFrame = frame.key;
+                    updateCameraPreview();
+                });
+                frameBox.appendChild(card);
+            });
+        }
+
+        function updateCameraPreview() {
+            const preview = document.getElementById("cameraPreview");
+            const photo = document.getElementById("previewPhoto");
+            const filter = cameraFilters[cameraGeneration]?.find(item => item.key === cameraFilter);
+
+            preview.className = "preview-image-frame";
+            if (filter) preview.classList.add("filter-" + filter.key);
+            if (cameraFrame) preview.classList.add("frame-" + cameraFrame);
+
+            if (filter) photo.src = filter.sample;
+            else if (cameraGeneration === "1987") {
+                photo.src = "https://www.kodak.retopro.co/cdn/shop/files/PICT0017.jpg?v=1756285842&width=900";
+            } else if (cameraGeneration === "Millennium") {
+                photo.src = "https://www.kodak.retopro.co/cdn/shop/files/PICT0235.jpg?v=1780639483&width=900";
+            }
+        }
+
+        function submitCameraOrder() {
+            if (!cameraGeneration || !cameraFilter || !cameraFrame) {
+                alert("請先選擇相機世代、濾鏡及相框喔！");
+                return;
+            }
+
+            const filter = cameraFilters[cameraGeneration].find(item => item.key === cameraFilter);
+            const frame = cameraFrames[cameraGeneration].find(item => item.key === cameraFrame);
+            const summary =
+                `✈ ANNIE'S SECOND GIFT — KODAK CHARMERA\n\n` +
+                `相機世代：${cameraGeneration === "1987" ? "1987 經典版" : "Millennium 千禧版"}\n` +
+                `喜歡的濾鏡：${filter.name}\n` +
+                `喜歡的相框：${frame.name}\n\nFLIGHT NO. AN1209`;
+
+            const result = document.getElementById("cameraSummary");
+            result.textContent = summary;
+            result.classList.remove("hidden");
+
+            const copyButton = document.createElement("button");
+            copyButton.type = "button";
+            copyButton.textContent = "COPY MY CAMERA CHOICE";
+            copyButton.className = "secondary";
+            copyButton.onclick = () => {
+                navigator.clipboard.writeText(summary).then(() => {
+                    copyButton.textContent = "COPIED!";
+                }).catch(() => alert("請手動複製上方選擇內容"));
+            };
+            result.appendChild(copyButton);
+
+            const success = document.createElement("p");
+            success.style.color = "#d4b77c";
+            success.textContent = "♡ 第二份驚喜已成功登記！";
+            result.appendChild(success);
+
+            result.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
     </script>
 </body>
 
